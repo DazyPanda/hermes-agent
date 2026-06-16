@@ -75,3 +75,20 @@ export async function openSessionInNewWindow(sessionId: string, opts?: { watch?:
     notifyError(err, 'Could not open chat in a new window')
   }
 }
+
+// Open (or focus) a compact secondary window on the new-session draft.
+export async function openNewSessionInNewWindow(): Promise<void> {
+  if (!canOpenSessionWindow() || typeof window.hermesDesktop.openNewSessionWindow !== 'function') {
+    return
+  }
+
+  try {
+    const result = await window.hermesDesktop.openNewSessionWindow()
+
+    if (!result?.ok) {
+      notifyError(new Error(result?.error || 'unknown error'), 'Could not open new session window')
+    }
+  } catch (err) {
+    notifyError(err, 'Could not open new session window')
+  }
+}
