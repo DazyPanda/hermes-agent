@@ -29,7 +29,6 @@ const { runBootstrap } = require('./bootstrap-runner.cjs')
 const {
   buildSessionWindowUrl,
   createSessionWindowRegistry,
-  NEW_SESSION_WINDOW_KEY,
   SESSION_WINDOW_MIN_HEIGHT,
   SESSION_WINDOW_MIN_WIDTH
 } = require('./session-windows.cjs')
@@ -5148,9 +5147,11 @@ function createSessionWindow(sessionId, { watch = false } = {}) {
   return sessionWindows.openOrFocus(sessionId, () => spawnSecondaryWindow({ sessionId, watch }))
 }
 
-// Open (or focus) a compact window on the new-session draft (#/).
+// Open a fresh compact window on the new-session draft (#/). Not registry-keyed:
+// like ⌘N in a browser, every press opens a new window — and a draft window that
+// later converts to a real session must not get refocused as if it were blank.
 function createNewSessionWindow() {
-  return sessionWindows.openOrFocus(NEW_SESSION_WINDOW_KEY, () => spawnSecondaryWindow({ newSession: true }))
+  return spawnSecondaryWindow({ newSession: true })
 }
 
 function createWindow() {

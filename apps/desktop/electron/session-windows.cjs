@@ -10,9 +10,6 @@ const { pathToFileURL } = require('node:url')
 const SESSION_WINDOW_MIN_WIDTH = 420
 const SESSION_WINDOW_MIN_HEIGHT = 620
 
-// Registry key for the singleton "new session" pop-out (routes to #/, not a sid).
-const NEW_SESSION_WINDOW_KEY = '__new__'
-
 // Build the renderer URL for a secondary window. The renderer uses a
 // HashRouter, so the session route lives after the '#'. The `?win=secondary`
 // flag MUST sit in the query string BEFORE the '#': anything after the '#' is
@@ -97,7 +94,6 @@ function createSessionWindowRegistry() {
 module.exports = {
   buildSessionWindowUrl,
   createSessionWindowRegistry,
-  NEW_SESSION_WINDOW_KEY,
   SESSION_WINDOW_MIN_HEIGHT,
   SESSION_WINDOW_MIN_WIDTH
 }
